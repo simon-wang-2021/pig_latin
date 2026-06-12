@@ -1,0 +1,276 @@
+/* === Pig Latin advertisement poster — designed by Grace === */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Kalam:wght@400;700&display=swap');
+
+:root {
+  --pink: #ff6fa3;
+  --pink-soft: #ffb3d1;
+  --pink-pale: #ffe6f3;
+  --purple: #9d6bff;
+  --purple-soft: #c4a8ff;
+  --purple-pale: #f3e8ff;
+  --ink: #3d2952;
+  --ink-soft: #6b4f8c;
+  --paper: #fffaf6;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Patrick Hand', 'Kalam', cursive;
+  font-size: 22px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, var(--pink-pale), transparent 50%),
+    radial-gradient(circle at 85% 80%, var(--purple-pale), transparent 50%),
+    linear-gradient(135deg, #fff5fb 0%, #f6efff 100%);
+  min-height: 100vh;
+  line-height: 1.4;
+}
+
+.poster {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 40px 50px 50px;
+  background: var(--paper);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 0 rgba(0,0,0,0.05),
+    0 20px 40px rgba(157, 107, 255, 0.18),
+    0 6px 12px rgba(0,0,0,0.06);
+  position: relative;
+  /* faint notebook-paper ruled lines */
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(157, 107, 255, 0.07) 39px,
+      rgba(157, 107, 255, 0.07) 40px
+    );
+  background-color: var(--paper);
+}
+
+/* === Top section: title on the left, meta on the right === */
+.poster-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 30px;
+  align-items: start;
+  border-bottom: 3px dashed var(--purple-soft);
+  padding-bottom: 30px;
+  margin-bottom: 30px;
+}
+
+/* === Title block (left) === */
+.title-block {
+  text-align: center;
+  position: relative;
+}
+
+.swirl {
+  display: block;
+  width: 100%;
+  height: 30px;
+  overflow: visible;
+}
+.swirl path {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.poster-title {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  margin: 8px 0 4px;
+  line-height: 0.9;
+}
+
+.poster-title .word-pig {
+  display: block;
+  font-size: clamp(80px, 12vw, 140px);
+  color: var(--pink);
+  text-shadow:
+    3px 3px 0 var(--purple-soft),
+    6px 6px 0 rgba(157, 107, 255, 0.2);
+  letter-spacing: 4px;
+}
+
+.poster-title .word-latin {
+  display: block;
+  font-size: clamp(56px, 9vw, 96px);
+  color: var(--purple);
+  font-style: italic;
+  margin-top: -8px;
+}
+
+.pig-mascot {
+  display: block;
+  font-size: 70px;
+  margin: -6px 0;
+  animation: dance 1.6s ease-in-out infinite;
+}
+@keyframes dance {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50%      { transform: rotate(10deg)  translateY(-10px); }
+}
+
+.tagline {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 4px 18px;
+  border: 2px dashed var(--pink);
+  border-radius: 999px;
+  background: white;
+  color: var(--pink);
+  font-size: 18px;
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+}
+.tagline .heart { color: var(--pink); }
+
+/* === Meta block (right) === */
+.meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.levels-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.levels-list li {
+  border-bottom: 2px solid var(--ink);
+  padding: 2px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.levels-list .shape {
+  font-size: 30px;
+  color: var(--purple);
+}
+.levels-list li:nth-child(1) .shape { color: var(--pink); }
+.levels-list li:nth-child(3) .shape { color: #ff9bd1; }
+
+.age {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  margin: 6px 0 0;
+  color: var(--ink);
+}
+
+.teacher-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+.teacher-avatar {
+  font-size: 70px;
+  flex-shrink: 0;
+}
+.speech {
+  background: white;
+  border: 2.5px solid var(--purple);
+  border-radius: 18px;
+  padding: 8px 16px;
+  position: relative;
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  color: var(--pink);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.speech::before {
+  content: '';
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 9px solid transparent;
+  border-right-color: var(--purple);
+}
+.speech::after {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 7px solid transparent;
+  border-right-color: white;
+}
+.speech small {
+  display: block;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: normal;
+  margin-top: 2px;
+}
+
+.meta {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* === Body of poster === */
+.poster-body {
+  font-family: 'Kalam', 'Patrick Hand', cursive;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.poster-body p { margin: 8px 0; }
+.poster-body .intro { font-size: 30px; }
+.poster-body em { color: var(--pink); font-style: normal; font-weight: bold; }
+.poster-body strong { color: var(--purple); }
+
+.level-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 4px 0;
+}
+.level-line .label {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 36px;
+  color: var(--pink);
+  margin-top: 18px !important;
+}
+.signature .smiley { color: var(--purple); }
+
+/* === Mobile === */
+@media (max-width: 700px) {
+  .poster {
+    margin: 16px;
+    padding: 24px 22px 30px;
+  }
+  .poster-top {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .poster-body { font-size: 22px; }
+  .poster-body .intro { font-size: 24px; }
+  body { font-size: 18px; }
+}
